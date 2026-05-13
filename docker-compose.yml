@@ -1,0 +1,22 @@
+version: '3'
+
+services:
+
+  apache-form:
+    build: ./apache-form
+    ports:
+      - "8081:80"
+
+  nginx-form:
+    build: ./nginx-form
+    ports:
+      - "8082:80"
+
+  flask-backend:
+    build: ./flask-backend
+    ports:
+      - "5000:5000"
+    environment:
+      AWS_ACCESS_KEY_ID: AKIAYVYZRZLZ2TNKMB3F
+      AWS_SECRET_ACCESS_KEY: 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
+      AWS_DEFAULT_REGION: eu-north-1
